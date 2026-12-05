@@ -1,0 +1,48 @@
+{
+  "id": "EXP-0163",
+  "name": "Guided onboarding checklist",
+  "primary_metric": "week-one activation",
+  "hypothesis": "A five-step checklist lifts week-one activation by at least 4%.",
+  "variants": [
+    {
+      "name": "Control",
+      "users": 61240,
+      "conversions": 13598
+    },
+    {
+      "name": "Checklist",
+      "users": 61105,
+      "conversions": 14262
+    }
+  ],
+  "planned_split": [
+    50,
+    50
+  ],
+  "alpha": 0.05,
+  "power": 0.8,
+  "mde": 0.04,
+  "planned_sample": 120000,
+  "planned_days": 28,
+  "start": "2026-09-07",
+  "end": "2026-10-04",
+  "interim_looks": 4,
+  "planned_looks": 4,
+  "sequential": "O'Brien-Fleming spending",
+  "metrics_tested": 4,
+  "preregistered": true,
+  "secondary_metrics": [
+    {
+      "name": "Day-30 retention",
+      "p": 0.044
+    },
+    {
+      "name": "Support tickets",
+      "p": 0.71
+    },
+    {
+      "name": "Invites sent",
+      "p": 0.003
+    }
+  ]
+}

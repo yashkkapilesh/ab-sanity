@@ -1,0 +1,23 @@
+name: New charge (check)
+description: Propose a new check a stats reviewer would make, such as a ratio-metric delta method or a CUPED note.
+labels: [charge]
+body:
+  - type: textarea
+    id: charge
+    attributes:
+      label: The check
+      description: What it tests, the exact formula or rule, and when it is guilty, not guilty or not proven. It must be computable without a model.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference
+      description: A paper, textbook or tool output with known values we can test against.
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs it needs
+      description: Which experiment fields (existing or new) the check reads.

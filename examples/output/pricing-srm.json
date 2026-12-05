@@ -1,0 +1,240 @@
+{
+  "tool": "ab-sanity",
+  "version": "0.1.0",
+  "file": "examples/pricing-srm.json",
+  "caseNumber": "EXP-0151",
+  "experiment": {
+    "name": "Annual plan price test",
+    "id": "EXP-0151",
+    "metric": "paid conversion",
+    "hypothesis": "Showing the annual price per month increases paid conversion.",
+    "variants": [
+      {
+        "name": "Control",
+        "users": 51320,
+        "conversions": 1488,
+        "share": 50
+      },
+      {
+        "name": "Monthly framing",
+        "users": 48710,
+        "conversions": 1559,
+        "share": 50
+      }
+    ],
+    "alpha": 0.05,
+    "power": 0.8,
+    "mde": 0.08,
+    "plannedSample": 100000,
+    "metricsTested": 3,
+    "preregistered": true,
+    "secondary": [
+      {
+        "name": "Refund requests",
+        "p": 0.38
+      },
+      {
+        "name": "Plan downgrades",
+        "p": 0.52
+      }
+    ],
+    "looks": 1,
+    "plannedLooks": 1,
+    "sequential": null,
+    "days": 14,
+    "plannedDays": null,
+    "start": "2026-10-05",
+    "end": "2026-10-18",
+    "daily": [],
+    "twymanThreshold": 0.2
+  },
+  "verdict": "dont-ship",
+  "verdictLabel": "Don't ship",
+  "headline": "Don't trust this test: the traffic split is broken",
+  "context": "Monthly framing converted 3.20% against 2.90% for Control (+10.4%, p = 0.006) across 100,030 users in 14 days. 1 of 8 charges stand.",
+  "reasons": [
+    "Sample ratio mismatch (Chi-square 68.10, p < 0.0001). Assignment or logging is broken, so the +10.4% lift cannot be trusted either way."
+  ],
+  "fixes": [
+    "Find the cause before reading results: redirects, bot filtering, a crash in one arm, late-firing exposure events. Then rerun.",
+    "Run to the sample size the plan requires, or accept that only large effects are visible."
+  ],
+  "primary": {
+    "control": "Control",
+    "treatment": "Monthly framing",
+    "p1": 0.0289945,
+    "p2": 0.0320057,
+    "diff": 0.0030112,
+    "z": 2.76996,
+    "p": 0.00560629,
+    "ciLo": 0.000877964,
+    "ciHi": 0.00514444,
+    "lift": 0.103854,
+    "liftLo": 0.0292859,
+    "liftHi": 0.183825,
+    "se0": 0.00108709,
+    "se1": 0.00108841
+  },
+  "comparisons": [
+    {
+      "variant": "Monthly framing",
+      "p1": 0.0289945,
+      "p2": 0.0320057,
+      "diff": 0.0030112,
+      "z": 2.76996,
+      "p": 0.00560629,
+      "ciLo": 0.000877964,
+      "ciHi": 0.00514444,
+      "lift": 0.103854,
+      "liftLo": 0.0292859,
+      "liftHi": 0.183825,
+      "se0": 0.00108709,
+      "se1": 0.00108841
+    }
+  ],
+  "total": 100030,
+  "metrics": [
+    {
+      "name": "paid conversion",
+      "p": 0.00560629,
+      "listed": true,
+      "holm": 0.0168189,
+      "bonferroni": 0.0168189,
+      "bh": 0.0168189
+    },
+    {
+      "name": "Refund requests",
+      "p": 0.38,
+      "listed": true,
+      "holm": 0.76,
+      "bonferroni": 1,
+      "bh": 0.52
+    },
+    {
+      "name": "Plan downgrades",
+      "p": 0.52,
+      "listed": true,
+      "holm": 0.76,
+      "bonferroni": 1,
+      "bh": 0.52
+    }
+  ],
+  "counts": [
+    {
+      "id": "srm",
+      "title": "Sample ratio mismatch",
+      "count": 1,
+      "status": "guilty",
+      "evidence": "Chi-square 68.10, p < 0.0001",
+      "data": {
+        "chi2": 68.1006,
+        "df": 1,
+        "p": 1.55366e-16,
+        "expected": [
+          50015,
+          50015
+        ],
+        "total": 100030
+      },
+      "detail": "Monthly framing got 48,710 users where the planned split expects 50,015 (−2.6%). A gap that large happens by chance less than once in a thousand runs, so assignment or logging is broken and every other number is suspect.",
+      "fix": "Find the cause before reading results: redirects, bot filtering, a crash in one arm, late-firing exposure events. Then rerun."
+    },
+    {
+      "id": "power",
+      "title": "Underpowered",
+      "count": 2,
+      "status": "not-proven",
+      "evidence": "57% power for +8.0% lift",
+      "data": {
+        "mdl": 0.105108,
+        "minConv": 1488,
+        "power": 0.573451
+      },
+      "detail": "Only a 57% chance of detecting the planned +8.0% lift (target 80%). A flat result means little, and a significant one is likely to overstate the effect. With this sample you could reliably detect a lift of +10.5% or more.",
+      "fix": "Run to the sample size the plan requires, or accept that only large effects are visible."
+    },
+    {
+      "id": "peeking",
+      "title": "Peeking without correction",
+      "count": 3,
+      "status": "not-guilty",
+      "evidence": "Read once, at the end",
+      "data": {
+        "looks": 1
+      },
+      "detail": "The result was read as often as the plan said.",
+      "fix": ""
+    },
+    {
+      "id": "multiplicity",
+      "title": "Metric fishing",
+      "count": 4,
+      "status": "not-guilty",
+      "evidence": "Primary pre-registered, 3 metrics",
+      "data": {
+        "metricsTested": 3,
+        "preregistered": true
+      },
+      "detail": "3 metrics were looked at. 1 looks significant on its own; 1 survives Holm correction. The primary metric was declared before the test, so it is judged on its own (p = 0.006); treat the others as exploratory.",
+      "fix": ""
+    },
+    {
+      "id": "early-stop",
+      "title": "Stopped before planned sample",
+      "count": 5,
+      "status": "not-guilty",
+      "evidence": "100,030 of 100,000 users (100%)",
+      "data": {
+        "share": 1.0003,
+        "plannedSample": 100000
+      },
+      "detail": "The test reached its planned sample.",
+      "fix": ""
+    },
+    {
+      "id": "duration",
+      "title": "Shorter than a weekly cycle",
+      "count": 6,
+      "status": "not-guilty",
+      "evidence": "14 days",
+      "data": {
+        "days": 14,
+        "plannedDays": null
+      },
+      "detail": "Covers full weekly cycles.",
+      "fix": ""
+    },
+    {
+      "id": "novelty",
+      "title": "Novelty effect",
+      "count": 7,
+      "status": "dismissed",
+      "evidence": "No daily data",
+      "data": {},
+      "detail": "Add daily counts to check whether the lift fades over time.",
+      "fix": ""
+    },
+    {
+      "id": "twyman",
+      "title": "Too good to be true",
+      "count": 8,
+      "status": "not-guilty",
+      "evidence": "+10.4% on paid conversion",
+      "data": {
+        "lift": 0.103854,
+        "threshold": 0.2
+      },
+      "detail": "The size of the effect is plausible.",
+      "fix": ""
+    }
+  ],
+  "guilty": 1,
+  "badge": {
+    "label": "A/B review",
+    "message": "don't ship, 1 of 8 charges",
+    "color": "red",
+    "url": "https://img.shields.io/badge/A%2FB%20review-don't%20ship%2C%201%20of%208%20charges-red",
+    "markdown": "[![A/B review: don't ship, 1 of 8 charges](https://img.shields.io/badge/A%2FB%20review-don't%20ship%2C%201%20of%208%20charges-red)](https://github.com/yashkkapilesh/ab-sanity)"
+  },
+  "commentary": null
+}

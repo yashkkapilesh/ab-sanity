@@ -1,0 +1,40 @@
+{
+  "id": "EXP-0151",
+  "name": "Annual plan price test",
+  "primary_metric": "paid conversion",
+  "hypothesis": "Showing the annual price per month increases paid conversion.",
+  "variants": [
+    {
+      "name": "Control",
+      "users": 51320,
+      "conversions": 1488
+    },
+    {
+      "name": "Monthly framing",
+      "users": 48710,
+      "conversions": 1559
+    }
+  ],
+  "planned_split": [
+    50,
+    50
+  ],
+  "alpha": 0.05,
+  "mde": 0.08,
+  "planned_sample": 100000,
+  "start": "2026-10-05",
+  "end": "2026-10-18",
+  "interim_looks": 1,
+  "metrics_tested": 3,
+  "preregistered": true,
+  "secondary_metrics": [
+    {
+      "name": "Refund requests",
+      "p": 0.38
+    },
+    {
+      "name": "Plan downgrades",
+      "p": 0.52
+    }
+  ]
+}

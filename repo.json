@@ -1,0 +1,6 @@
+{
+  "name": "ab-sanity",
+  "description": "Would your A/B test survive a stats reviewer? Paste the counts and the plan; get SRM, power, peeking, metric-fishing, early-stop, duration and novelty checks and a stamped verdict: ship, don't ship or inconclusive. Stats written from scratch and tested. Local, deterministic, zero dependencies.",
+  "topics": ["product-management", "ab-testing", "experimentation", "statistics", "sample-ratio-mismatch", "power-analysis", "growth", "analytics", "cli", "nodejs", "github-action", "agent-skills"],
+  "homepage": ""
+}

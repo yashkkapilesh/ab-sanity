@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Would your A/B test survive a stats reviewer? A deterministic checker that runs entirely in your browser.">
+<title>ab-sanity: would your A/B test survive a stats reviewer?</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%236D2E46'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top"><span class="mark">ab-sanity</span><span>Runs in your browser. Nothing is uploaded or stored.</span></div>
+    <h1 id="headline">Would your A/B test survive a stats reviewer?</h1>
+    <p id="context" class="lede">Enter the counts and the plan. The verdict updates as you type.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="work">
+    <form id="form" class="case" autocomplete="off" novalidate>
+      <div class="case-head">
+        <h2>The case</h2>
+        <p id="source" class="source" role="status"></p>
+      </div>
+      <div class="examples" role="group" aria-label="Examples">
+        <button type="button" class="chip" data-example="checkout-peeking">Peeked winner</button>
+        <button type="button" class="chip" data-example="onboarding-clean">Clean win</button>
+        <button type="button" class="chip" data-example="pricing-srm">Broken split</button>
+        <button type="button" class="chip" data-example="email-subject">Too small</button>
+      </div>
+
+      <label class="field wide"><span>Experiment name</span><input id="name" type="text" maxlength="120"></label>
+      <label class="field wide"><span>Primary metric</span><input id="metric" type="text" maxlength="80"></label>
+
+      <fieldset class="variants">
+        <legend>Variants <small>control first</small></legend>
+        <div class="vhead" aria-hidden="true"><span>Name</span><span>Users</span><span>Conversions</span><span>Planned %</span><span></span></div>
+        <div id="variants"></div>
+        <button type="button" class="btn small" id="addVariant">Add a variant</button>
+      </fieldset>
+
+      <fieldset class="plan">
+        <legend>The plan, and what happened</legend>
+        <div class="grid2">
+          <label class="field"><span>Smallest lift worth shipping (%)</span><input id="mde" type="number" min="0" step="0.1" inputmode="decimal"></label>
+          <label class="field"><span>Planned users, total</span><input id="plannedSample" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label class="field"><span>Times the result was checked</span><input id="looks" type="number" min="1" step="1" inputmode="numeric"></label>
+          <label class="field"><span>Checks the plan allowed</span><input id="plannedLooks" type="number" min="1" step="1" inputmode="numeric"></label>
+          <label class="field"><span>Metrics looked at</span><input id="metrics" type="number" min="1" step="1" inputmode="numeric"></label>
+          <label class="field"><span>Days it ran</span><input id="days" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label class="field"><span>Days planned</span><input id="plannedDays" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label class="field"><span>Significance level</span><select id="alpha"><option value="0.1">0.10</option><option value="0.05">0.05</option><option value="0.01">0.01</option></select></label>
+        </div>
+        <label class="check"><input id="preregistered" type="checkbox"><span>The primary metric was declared before the test started</span></label>
+        <label class="check"><input id="sequential" type="checkbox"><span>Interim checks used a sequential correction</span></label>
+      </fieldset>
+      <p id="fileExtras" class="note"></p>
+      <div class="controls">
+        <label class="btn file-btn">Open JSON or CSV<input id="file" type="file" accept=".json,.csv,application/json,text/csv"></label>
+        <p class="note">Or drop a file anywhere on this page.</p>
+      </div>
+    </form>
+
+    <div class="verdict">
+      <p id="error" class="error" role="alert" hidden></p>
+      <div id="slipHost" aria-live="polite"></div>
+      <div class="actions" role="group" aria-label="Downloads">
+        <button type="button" class="btn primary" id="dlHtml">HTML report</button>
+        <button type="button" class="btn" id="dlSvg">Share card</button>
+        <button type="button" class="btn" id="dlPng">PNG</button>
+        <button type="button" class="btn" id="dlJson">JSON</button>
+        <button type="button" class="btn" id="copyBadge">Copy badge</button>
+      </div>
+      <p id="toast" class="toast" role="status"></p>
+    </div>
+  </div>
+
+  <section id="reasonsSec"><h2 id="verdictTitle">Verdict</h2><ol id="reasons" class="reasons"></ol></section>
+  <section><h2>The evidence</h2><div id="forest"></div><div id="results"></div></section>
+  <section id="dailySec"><h2>Does the lift last?</h2><div id="daily"></div></section>
+  <section><h2>The charges, one by one</h2><div id="counts"></div></section>
+  <section><h2>Every metric, corrected</h2><div id="metricsT"></div></section>
+</main>
+
+<footer class="wrap">
+  <div class="lockup"><b>ab-sanity</b><span>Part of the PM tools family</span><a href="https://github.com/yashkkapilesh/ab-sanity">github.com/yashkkapilesh/ab-sanity</a></div>
+  <p class="priv">The same engine as <code>npx ab-sanity</code>, running locally in this tab. Same counts, same verdict.</p>
+</footer>
+</body>
+</html>

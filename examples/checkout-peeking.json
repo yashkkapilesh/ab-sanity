@@ -1,0 +1,156 @@
+{
+  "id": "EXP-0142",
+  "name": "One-page checkout",
+  "primary_metric": "checkout conversion",
+  "hypothesis": "Collapsing the three checkout steps into one page lifts checkout conversion by at least 5%.",
+  "variants": [
+    {
+      "name": "Control",
+      "users": 58503,
+      "conversions": 2412
+    },
+    {
+      "name": "One page",
+      "users": 58480,
+      "conversions": 2556
+    }
+  ],
+  "planned_split": [
+    50,
+    50
+  ],
+  "alpha": 0.05,
+  "power": 0.8,
+  "mde": 0.05,
+  "planned_sample": 305000,
+  "planned_days": 21,
+  "start": "2026-11-02",
+  "end": "2026-11-10",
+  "interim_looks": 9,
+  "planned_looks": 1,
+  "metrics_tested": 7,
+  "preregistered": false,
+  "secondary_metrics": [
+    {
+      "name": "Average order value",
+      "p": 0.41
+    },
+    {
+      "name": "Payment errors",
+      "p": 0.012
+    },
+    {
+      "name": "Add-on attach rate",
+      "p": 0.27
+    },
+    {
+      "name": "Support contacts",
+      "p": 0.64
+    },
+    {
+      "name": "Returning buyers",
+      "p": 0.09
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-11-02",
+      "control": {
+        "users": 6470,
+        "conversions": 272
+      },
+      "treatment": {
+        "users": 6746,
+        "conversions": 323
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "control": {
+        "users": 7017,
+        "conversions": 295
+      },
+      "treatment": {
+        "users": 6993,
+        "conversions": 329
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "control": {
+        "users": 7059,
+        "conversions": 296
+      },
+      "treatment": {
+        "users": 7000,
+        "conversions": 323
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "control": {
+        "users": 6759,
+        "conversions": 284
+      },
+      "treatment": {
+        "users": 6886,
+        "conversions": 315
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "control": {
+        "users": 6557,
+        "conversions": 275
+      },
+      "treatment": {
+        "users": 6493,
+        "conversions": 281
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "control": {
+        "users": 5375,
+        "conversions": 203
+      },
+      "treatment": {
+        "users": 5361,
+        "conversions": 207
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "control": {
+        "users": 5255,
+        "conversions": 199
+      },
+      "treatment": {
+        "users": 5083,
+        "conversions": 192
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "control": {
+        "users": 6892,
+        "conversions": 289
+      },
+      "treatment": {
+        "users": 6992,
+        "conversions": 297
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "control": {
+        "users": 7119,
+        "conversions": 299
+      },
+      "treatment": {
+        "users": 6926,
+        "conversions": 289
+      }
+    }
+  ]
+}

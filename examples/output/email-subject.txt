@@ -1,0 +1,37 @@
+ab-sanity  Case AB-7245  examples/email-subject.csv
+
+Too small to tell: this test could only see a +27% lift
+Question subject converted 5.90% against 5.49% for Control (+7.5%, p = 0.41)
+across 12,519 users in 14 days. 1 of 8 charges stand.
+
+  Lift      +7.5%  (95% interval -9.7% to +28.0%)
+  p-value   0.41  (before any correction)
+  Users     12,519 over 14 days
+  Charges   1 of 8 stand
+
+  No. Charge                         Evidence                        Finding
+  1   Sample ratio mismatch          Chi-square 1.28, p = 0.53       not guilty
+  2   Underpowered                   19% power for +10.0% lift       guilty
+  3   Peeking without correction     Read once, at the end           not guilty
+  4   Metric fishing                 3 metrics, Holm p = 1.00        not proven
+  5   Stopped before planned sample  No planned sample given         no evidence
+  6   Shorter than a weekly cycle    14 days                         not guilty
+  7   Novelty effect                 No daily data                   no evidence
+  8   Too good to be true            +7.5% on email click-through    not guilty
+
+Verdict  inconclusive
+  1. +7.5% with p = 0.41: not significant, and the test was too small to rule
+     out a worthwhile effect.
+  2. Underpowered: 19% power for +10.0% lift.
+
+Every metric, corrected
+  Metric                                Raw p     Holm       BH  Survives
+  email click-through                    0.41     1.00     1.00  no
+  email click-through (First-na...       0.73     1.00     1.00  no
+
+What would make it pass
+  - Run to the sample size the plan requires, or accept that only large
+    effects are visible.
+  - Name one primary metric before the test starts.
+
+alpha 0.05, power target 80%. Deterministic: same counts, same verdict.

@@ -1,0 +1,243 @@
+{
+  "tool": "ab-sanity",
+  "version": "0.1.0",
+  "file": "examples/email-subject.csv",
+  "caseNumber": "AB-7245",
+  "experiment": {
+    "name": "Welcome email subject line",
+    "id": null,
+    "metric": "email click-through",
+    "hypothesis": "",
+    "variants": [
+      {
+        "name": "Control",
+        "users": 4210,
+        "conversions": 231,
+        "share": 34
+      },
+      {
+        "name": "Question subject",
+        "users": 4187,
+        "conversions": 247,
+        "share": 33
+      },
+      {
+        "name": "First-name subject",
+        "users": 4122,
+        "conversions": 219,
+        "share": 33
+      }
+    ],
+    "alpha": 0.05,
+    "power": 0.8,
+    "mde": 0.1,
+    "plannedSample": null,
+    "metricsTested": 2,
+    "preregistered": false,
+    "secondary": [],
+    "looks": 1,
+    "plannedLooks": 1,
+    "sequential": null,
+    "days": 14,
+    "plannedDays": null,
+    "start": "2026-11-16",
+    "end": "2026-11-29",
+    "daily": [],
+    "twymanThreshold": 0.2
+  },
+  "verdict": "inconclusive",
+  "verdictLabel": "Inconclusive",
+  "headline": "Too small to tell: this test could only see a +27% lift",
+  "context": "Question subject converted 5.90% against 5.49% for Control (+7.5%, p = 0.41) across 12,519 users in 14 days. 1 of 8 charges stand.",
+  "reasons": [
+    "+7.5% with p = 0.41: not significant, and the test was too small to rule out a worthwhile effect.",
+    "Underpowered: 19% power for +10.0% lift."
+  ],
+  "fixes": [
+    "Run to the sample size the plan requires, or accept that only large effects are visible.",
+    "Name one primary metric before the test starts."
+  ],
+  "primary": {
+    "control": "Control",
+    "treatment": "Question subject",
+    "p1": 0.0548694,
+    "p2": 0.0589921,
+    "diff": 0.00412276,
+    "z": 0.815255,
+    "p": 0.414926,
+    "ciLo": -0.00578935,
+    "ciHi": 0.0140349,
+    "lift": 0.0751377,
+    "liftLo": -0.0967628,
+    "liftHi": 0.279754,
+    "se0": 0.00505702,
+    "se1": 0.00505729
+  },
+  "comparisons": [
+    {
+      "variant": "Question subject",
+      "p1": 0.0548694,
+      "p2": 0.0589921,
+      "diff": 0.00412276,
+      "z": 0.815255,
+      "p": 0.414926,
+      "ciLo": -0.00578935,
+      "ciHi": 0.0140349,
+      "lift": 0.0751377,
+      "liftLo": -0.0967628,
+      "liftHi": 0.279754,
+      "se0": 0.00505702,
+      "se1": 0.00505729
+    },
+    {
+      "variant": "First-name subject",
+      "p1": 0.0548694,
+      "p2": 0.0531295,
+      "diff": -0.00173981,
+      "z": -0.351275,
+      "p": 0.725382,
+      "ciLo": -0.0114456,
+      "ciHi": 0.00796596,
+      "lift": -0.0317082,
+      "liftLo": -0.191049,
+      "liftHi": 0.159018,
+      "se0": 0.00495285,
+      "se1": 0.00495201
+    }
+  ],
+  "total": 12519,
+  "metrics": [
+    {
+      "name": "email click-through",
+      "p": 0.414926,
+      "listed": true,
+      "holm": 1,
+      "bonferroni": 1,
+      "bh": 1
+    },
+    {
+      "name": "email click-through (First-name subject)",
+      "p": 0.725382,
+      "listed": true,
+      "holm": 1,
+      "bonferroni": 1,
+      "bh": 1
+    }
+  ],
+  "counts": [
+    {
+      "id": "srm",
+      "title": "Sample ratio mismatch",
+      "count": 1,
+      "status": "not-guilty",
+      "evidence": "Chi-square 1.28, p = 0.53",
+      "data": {
+        "chi2": 1.27971,
+        "df": 2,
+        "p": 0.52737,
+        "expected": [
+          4256.46,
+          4131.27,
+          4131.27
+        ],
+        "total": 12519
+      },
+      "detail": "12,519 users split close enough to plan (largest gap 1.3% in Question subject).",
+      "fix": ""
+    },
+    {
+      "id": "power",
+      "title": "Underpowered",
+      "count": 2,
+      "status": "guilty",
+      "evidence": "19% power for +10.0% lift",
+      "data": {
+        "mdl": 0.269206,
+        "minConv": 219,
+        "power": 0.190363
+      },
+      "detail": "Only a 19% chance of detecting the planned +10.0% lift (target 80%). A flat result means little, and a significant one is likely to overstate the effect. With this sample you could reliably detect a lift of +26.9% or more.",
+      "fix": "Run to the sample size the plan requires, or accept that only large effects are visible."
+    },
+    {
+      "id": "peeking",
+      "title": "Peeking without correction",
+      "count": 3,
+      "status": "not-guilty",
+      "evidence": "Read once, at the end",
+      "data": {
+        "looks": 1
+      },
+      "detail": "The result was read as often as the plan said.",
+      "fix": ""
+    },
+    {
+      "id": "multiplicity",
+      "title": "Metric fishing",
+      "count": 4,
+      "status": "not-proven",
+      "evidence": "3 metrics, Holm p = 1.00",
+      "data": {
+        "metricsTested": 3,
+        "preregistered": false
+      },
+      "detail": "3 metrics were looked at (1 without p-values, counted as not significant). 0 look significant on their own; 0 survive Holm correction. The primary is not significant; if another metric is being promoted as the win instead, it must survive the correction.",
+      "fix": "Name one primary metric before the test starts."
+    },
+    {
+      "id": "early-stop",
+      "title": "Stopped before planned sample",
+      "count": 5,
+      "status": "dismissed",
+      "evidence": "No planned sample given",
+      "data": {},
+      "detail": "Add planned_sample to check whether the test ran to plan.",
+      "fix": ""
+    },
+    {
+      "id": "duration",
+      "title": "Shorter than a weekly cycle",
+      "count": 6,
+      "status": "not-guilty",
+      "evidence": "14 days",
+      "data": {
+        "days": 14,
+        "plannedDays": null
+      },
+      "detail": "Covers full weekly cycles.",
+      "fix": ""
+    },
+    {
+      "id": "novelty",
+      "title": "Novelty effect",
+      "count": 7,
+      "status": "dismissed",
+      "evidence": "No daily data",
+      "data": {},
+      "detail": "Add daily counts to check whether the lift fades over time.",
+      "fix": ""
+    },
+    {
+      "id": "twyman",
+      "title": "Too good to be true",
+      "count": 8,
+      "status": "not-guilty",
+      "evidence": "+7.5% on email click-through",
+      "data": {
+        "lift": 0.0751377,
+        "threshold": 0.2
+      },
+      "detail": "The size of the effect is plausible.",
+      "fix": ""
+    }
+  ],
+  "guilty": 1,
+  "badge": {
+    "label": "A/B review",
+    "message": "inconclusive, 1 of 8 charges",
+    "color": "orange",
+    "url": "https://img.shields.io/badge/A%2FB%20review-inconclusive%2C%201%20of%208%20charges-orange",
+    "markdown": "[![A/B review: inconclusive, 1 of 8 charges](https://img.shields.io/badge/A%2FB%20review-inconclusive%2C%201%20of%208%20charges-orange)](https://github.com/yashkkapilesh/ab-sanity)"
+  },
+  "commentary": null
+}

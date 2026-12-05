@@ -1,0 +1,52 @@
+ab-sanity  Case EXP-0142  examples/checkout-peeking.json
+
+The +6.0% lift does not survive peeking
+One page converted 4.37% against 4.12% for Control (+6.0%, p = 0.036) across
+116,983 users in 9 days. 5 of 8 charges stand.
+
+  Lift      +6.0%  (95% interval +0.4% to +11.9%)
+  p-value   0.036  (before any correction)
+  Users     116,983 over 9 days
+  Charges   5 of 8 stand
+
+  No. Charge                         Evidence                        Finding
+  1   Sample ratio mismatch          Chi-square 0.00, p = 0.95       not guilty
+  2   Underpowered                   42% power for +5.0% lift        guilty
+  3   Peeking without correction     9 looks: 19% false positives    guilty
+  4   Metric fishing                 7 metrics, Holm p = 0.21        guilty
+  5   Stopped before planned sample  116,983 of 305,000 users (38%)  guilty
+  6   Shorter than a weekly cycle    9 days of 21 planned            not proven
+  7   Novelty effect                 +11.2% early, +0.6% late        guilty
+  8   Too good to be true            +6.0% on checkout conversion    not guilty
+
+Verdict  inconclusive
+  1. The raw result looks significant (+6.0%, p = 0.036), but 5 of 8 charges
+     stand against it.
+  2. Underpowered: 42% power for +5.0% lift.
+  3. Peeking without correction: 9 looks: 19% false positives.
+  4. Metric fishing: 7 metrics, Holm p = 0.21.
+  5. Stopped before planned sample: 116,983 of 305,000 users (38%).
+  6. Novelty effect: +11.2% early, +0.6% late.
+
+Every metric, corrected
+  Metric                                Raw p     Holm       BH  Survives
+  checkout conversion                   0.036     0.21     0.12  no
+  Average order value                    0.41     1.00     0.57  no
+  Payment errors                        0.012    0.084    0.084  no
+  Add-on attach rate                     0.27     1.00     0.47  no
+  Support contacts                       0.64     1.00     0.75  no
+  Returning buyers                      0.090     0.45     0.21  no
+
+What would make it pass
+  - Run to the sample size the plan requires, or accept that only large
+    effects are visible.
+  - Pre-register the number of looks and use a sequential boundary, or wait
+    for the planned sample and read once.
+  - Name one primary metric before the test starts. Report the others as
+    exploratory, with adjusted p-values.
+  - Run to 305,000 users, or plan early stopping with a sequential boundary.
+  - Run the planned 21 days.
+  - Keep running until the daily lift settles, or compare new and returning
+    users separately.
+
+alpha 0.05, power target 80%. Deterministic: same counts, same verdict.

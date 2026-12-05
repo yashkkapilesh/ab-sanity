@@ -1,0 +1,28 @@
+name: Bug report
+description: A statistic looks wrong, something crashes, or a report renders badly.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The command you ran and the output. Counts are enough to reproduce; please do not paste confidential experiment names.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: For statistics, a reference value (R, scipy, a textbook) helps a lot.
+  - type: input
+    id: version
+    attributes:
+      label: ab-sanity version and Node version
+      placeholder: ab-sanity 0.1.0, Node 22.x
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where?
+      options: [CLI, Web app, GitHub Action, Agent skill, Library API]

@@ -1,0 +1,11 @@
+# name: Welcome email subject line
+# primary_metric: email click-through
+# alpha: 0.05
+# mde: 10%
+# metrics_tested: 2
+# start: 2026-11-16
+# end: 2026-11-29
+variant,users,conversions,planned_share
+Control,4210,231,34
+Question subject,4187,247,33
+First-name subject,4122,219,33

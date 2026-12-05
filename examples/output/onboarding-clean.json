@@ -1,0 +1,249 @@
+{
+  "tool": "ab-sanity",
+  "version": "0.1.0",
+  "file": "examples/onboarding-clean.json",
+  "caseNumber": "EXP-0163",
+  "experiment": {
+    "name": "Guided onboarding checklist",
+    "id": "EXP-0163",
+    "metric": "week-one activation",
+    "hypothesis": "A five-step checklist lifts week-one activation by at least 4%.",
+    "variants": [
+      {
+        "name": "Control",
+        "users": 61240,
+        "conversions": 13598,
+        "share": 50
+      },
+      {
+        "name": "Checklist",
+        "users": 61105,
+        "conversions": 14262,
+        "share": 50
+      }
+    ],
+    "alpha": 0.05,
+    "power": 0.8,
+    "mde": 0.04,
+    "plannedSample": 120000,
+    "metricsTested": 4,
+    "preregistered": true,
+    "secondary": [
+      {
+        "name": "Day-30 retention",
+        "p": 0.044
+      },
+      {
+        "name": "Support tickets",
+        "p": 0.71
+      },
+      {
+        "name": "Invites sent",
+        "p": 0.003
+      }
+    ],
+    "looks": 4,
+    "plannedLooks": 4,
+    "sequential": "o'brien-fleming spending",
+    "days": 28,
+    "plannedDays": 28,
+    "start": "2026-09-07",
+    "end": "2026-10-04",
+    "daily": [],
+    "twymanThreshold": 0.2
+  },
+  "verdict": "ship",
+  "verdictLabel": "Ship",
+  "headline": "Ship it: the +5.1% lift holds up under review",
+  "context": "Checklist converted 23.34% against 22.20% for Control (+5.1%, p < 0.0001) across 122,345 users in 28 days. No charges stand.",
+  "reasons": [
+    "Checklist beat Control by +5.1% (p < 0.0001), and none of the 8 charges stand."
+  ],
+  "fixes": [],
+  "primary": {
+    "control": "Control",
+    "treatment": "Checklist",
+    "p1": 0.222044,
+    "p2": 0.233402,
+    "diff": 0.0113571,
+    "z": 4.73636,
+    "p": 0.0000021759,
+    "ciLo": 0.00665774,
+    "ciHi": 0.0160565,
+    "lift": 0.0511479,
+    "liftLo": 0.0296684,
+    "liftHi": 0.0730755,
+    "se0": 0.00239785,
+    "se1": 0.00239768
+  },
+  "comparisons": [
+    {
+      "variant": "Checklist",
+      "p1": 0.222044,
+      "p2": 0.233402,
+      "diff": 0.0113571,
+      "z": 4.73636,
+      "p": 0.0000021759,
+      "ciLo": 0.00665774,
+      "ciHi": 0.0160565,
+      "lift": 0.0511479,
+      "liftLo": 0.0296684,
+      "liftHi": 0.0730755,
+      "se0": 0.00239785,
+      "se1": 0.00239768
+    }
+  ],
+  "total": 122345,
+  "metrics": [
+    {
+      "name": "week-one activation",
+      "p": 0.0000021759,
+      "listed": true,
+      "holm": 0.0000087036,
+      "bonferroni": 0.0000087036,
+      "bh": 0.0000087036
+    },
+    {
+      "name": "Day-30 retention",
+      "p": 0.044,
+      "listed": true,
+      "holm": 0.088,
+      "bonferroni": 0.176,
+      "bh": 0.0586667
+    },
+    {
+      "name": "Support tickets",
+      "p": 0.71,
+      "listed": true,
+      "holm": 0.71,
+      "bonferroni": 1,
+      "bh": 0.71
+    },
+    {
+      "name": "Invites sent",
+      "p": 0.003,
+      "listed": true,
+      "holm": 0.009,
+      "bonferroni": 0.012,
+      "bh": 0.006
+    }
+  ],
+  "counts": [
+    {
+      "id": "srm",
+      "title": "Sample ratio mismatch",
+      "count": 1,
+      "status": "not-guilty",
+      "evidence": "Chi-square 0.15, p = 0.70",
+      "data": {
+        "chi2": 0.148964,
+        "df": 1,
+        "p": 0.699527,
+        "expected": [
+          61172.5,
+          61172.5
+        ],
+        "total": 122345
+      },
+      "detail": "122,345 users split close enough to plan (largest gap 0.1% in Checklist).",
+      "fix": ""
+    },
+    {
+      "id": "power",
+      "title": "Underpowered",
+      "count": 2,
+      "status": "not-guilty",
+      "evidence": "96% power for +4.0% lift",
+      "data": {
+        "mdl": 0.0301443,
+        "minConv": 13598,
+        "power": 0.960052
+      },
+      "detail": "Enough users to detect the planned +4.0% lift with 96% probability. With this sample you could reliably detect a lift of +3.0% or more.",
+      "fix": ""
+    },
+    {
+      "id": "peeking",
+      "title": "Peeking without correction",
+      "count": 3,
+      "status": "not-guilty",
+      "evidence": "4 looks, all planned",
+      "data": {
+        "looks": 4
+      },
+      "detail": "The result was read as often as the plan said.",
+      "fix": ""
+    },
+    {
+      "id": "multiplicity",
+      "title": "Metric fishing",
+      "count": 4,
+      "status": "not-guilty",
+      "evidence": "Primary pre-registered, 4 metrics",
+      "data": {
+        "metricsTested": 4,
+        "preregistered": true
+      },
+      "detail": "4 metrics were looked at. 3 look significant on their own; 2 survive Holm correction. The primary metric was declared before the test, so it is judged on its own (p < 0.0001); treat the others as exploratory.",
+      "fix": ""
+    },
+    {
+      "id": "early-stop",
+      "title": "Stopped before planned sample",
+      "count": 5,
+      "status": "not-guilty",
+      "evidence": "122,345 of 120,000 users (102%)",
+      "data": {
+        "share": 1.01954,
+        "plannedSample": 120000
+      },
+      "detail": "The test reached its planned sample.",
+      "fix": ""
+    },
+    {
+      "id": "duration",
+      "title": "Shorter than a weekly cycle",
+      "count": 6,
+      "status": "not-guilty",
+      "evidence": "28 days of 28 planned",
+      "data": {
+        "days": 28,
+        "plannedDays": 28
+      },
+      "detail": "Covers full weekly cycles.",
+      "fix": ""
+    },
+    {
+      "id": "novelty",
+      "title": "Novelty effect",
+      "count": 7,
+      "status": "dismissed",
+      "evidence": "No daily data",
+      "data": {},
+      "detail": "Add daily counts to check whether the lift fades over time.",
+      "fix": ""
+    },
+    {
+      "id": "twyman",
+      "title": "Too good to be true",
+      "count": 8,
+      "status": "not-guilty",
+      "evidence": "+5.1% on week-one activation",
+      "data": {
+        "lift": 0.0511479,
+        "threshold": 0.2
+      },
+      "detail": "The size of the effect is plausible.",
+      "fix": ""
+    }
+  ],
+  "guilty": 0,
+  "badge": {
+    "label": "A/B review",
+    "message": "ship, 0 of 8 charges",
+    "color": "brightgreen",
+    "url": "https://img.shields.io/badge/A%2FB%20review-ship%2C%200%20of%208%20charges-brightgreen",
+    "markdown": "[![A/B review: ship, 0 of 8 charges](https://img.shields.io/badge/A%2FB%20review-ship%2C%200%20of%208%20charges-brightgreen)](https://github.com/yashkkapilesh/ab-sanity)"
+  },
+  "commentary": null
+}

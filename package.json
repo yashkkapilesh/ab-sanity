@@ -1,0 +1,49 @@
+{
+  "name": "ab-sanity",
+  "version": "0.1.0",
+  "description": "Would your A/B test survive a stats reviewer? SRM, power, peeking, metric fishing, early stops, duration and novelty checks with a ship / don't ship / inconclusive verdict. Deterministic, local, zero dependencies.",
+  "type": "module",
+  "bin": {
+    "ab-sanity": "bin/ab-sanity.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./stats": "./src/stats.js",
+    "./sequential": "./src/sequential.js",
+    "./render": "./src/render/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "web/",
+    "skill/",
+    "examples/*.json",
+    "examples/*.csv",
+    "action.yml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "node scripts/lint.js",
+    "demo": "node bin/ab-sanity.js demo",
+    "examples": "node scripts/build-examples.js",
+    "web": "node bin/ab-sanity.js web"
+  },
+  "keywords": ["ab-testing", "experimentation", "statistics", "srm", "power-analysis", "product-management", "growth", "cli", "deterministic"],
+  "author": "yashkkapilesh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yashkkapilesh/ab-sanity.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yashkkapilesh/ab-sanity/issues"
+  },
+  "homepage": "https://github.com/yashkkapilesh/ab-sanity#readme"
+}

@@ -1,0 +1,38 @@
+ab-sanity  Case EXP-0151  examples/pricing-srm.json
+
+Don't trust this test: the traffic split is broken
+Monthly framing converted 3.20% against 2.90% for Control (+10.4%, p = 0.006)
+across 100,030 users in 14 days. 1 of 8 charges stand.
+
+  Lift      +10.4%  (95% interval +2.9% to +18.4%)
+  p-value   0.006  (before any correction)
+  Users     100,030 over 14 days
+  Charges   1 of 8 stand
+
+  No. Charge                         Evidence                        Finding
+  1   Sample ratio mismatch          Chi-square 68.10, p < 0.0001    guilty
+  2   Underpowered                   57% power for +8.0% lift        not proven
+  3   Peeking without correction     Read once, at the end           not guilty
+  4   Metric fishing                 Primary pre-registered, 3 me... not guilty
+  5   Stopped before planned sample  100,030 of 100,000 users (100%) not guilty
+  6   Shorter than a weekly cycle    14 days                         not guilty
+  7   Novelty effect                 No daily data                   no evidence
+  8   Too good to be true            +10.4% on paid conversion       not guilty
+
+Verdict  don't ship
+  1. Sample ratio mismatch (Chi-square 68.10, p < 0.0001). Assignment or
+     logging is broken, so the +10.4% lift cannot be trusted either way.
+
+Every metric, corrected
+  Metric                                Raw p     Holm       BH  Survives
+  paid conversion                       0.006    0.017    0.017  yes
+  Refund requests                        0.38     0.76     0.52  no
+  Plan downgrades                        0.52     0.76     0.52  no
+
+What would make it pass
+  - Find the cause before reading results: redirects, bot filtering, a crash
+    in one arm, late-firing exposure events. Then rerun.
+  - Run to the sample size the plan requires, or accept that only large
+    effects are visible.
+
+alpha 0.05, power target 80%. Deterministic: same counts, same verdict.

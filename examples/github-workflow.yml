@@ -1,0 +1,17 @@
+# .github/workflows/experiment-review.yml
+# Review every experiment write-up that changes, and block the merge on a "don't ship".
+name: Experiment review
+on:
+  pull_request:
+    paths: ['experiments/**.json']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: yashkkapilesh/ab-sanity@v0.1.0 # pin to a commit SHA in production
+        with:
+          file: experiments/checkout.json
+          fail-on: dont-ship
