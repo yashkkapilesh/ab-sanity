@@ -1,3 +1,4 @@
+import { enhanceHtml } from './presentation.js';
 // Self-contained HTML report. No scripts, no external resources, strict CSP, embedded fonts.
 // All user-derived text is escaped (via the element tree or esc()).
 import { esc } from './escape.js';
@@ -78,7 +79,7 @@ export function figures(r) {
  * @param {import('../index.js').Report} r
  * @param {{commentary?: string}} [opts]
  */
-export function renderHtml(r, opts = {}) {
+function raw_renderHtml(r, opts = {}) {
   const b = badge(r);
   const band = h('header', { class: 'band' }, h('div', { class: 'wrap' },
     h('div', null,
@@ -119,3 +120,5 @@ ${footerHtml()}
 </html>
 `;
 }
+
+export function renderHtml(...args) { return enhanceHtml(raw_renderHtml(...args)); }

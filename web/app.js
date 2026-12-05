@@ -1,3 +1,4 @@
+import { setAlphaOption } from './controls.js';
 // ab-sanity web app. Imports the exact same engine and section renderers as the CLI.
 // Security: no network calls, no HTML-string sinks; every node is built with createElement/textContent.
 import { analyze, normalize, parseExperiment } from '../src/index.js';
@@ -77,7 +78,7 @@ function fill(e) {
   input('metrics').value = String(e.metricsTested);
   input('days').value = show(e.days);
   input('plannedDays').value = show(e.plannedDays);
-  /** @type {HTMLSelectElement} */ ($('alpha')).value = String(e.alpha);
+  setAlphaOption(/** @type {HTMLSelectElement} */ ($('alpha')), e.alpha);
   input('preregistered').checked = e.preregistered;
   input('sequential').checked = Boolean(e.sequential);
   const extras = [];
