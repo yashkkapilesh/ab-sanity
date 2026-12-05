@@ -78,3 +78,13 @@ body.dragging::after { content: "Drop a JSON or CSV experiment"; position: fixed
 @media (max-width: 900px) { .work { grid-template-columns: minmax(0, 1fr); } .verdict { position: static; } }
 @media (max-width: 480px) { .vhead { display: none; } .vrow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; } .vrow .vn { grid-column: 1 / -1; } .vrow .vs { display: none; } .grid2 { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: no-preference) { .stamp.fresh { animation: thump 260ms ease-out; } @keyframes thump { from { transform: rotate(-6deg) scale(1.25); opacity: 0; } to { transform: rotate(-6deg) scale(1); opacity: 1; } } }
+
+/* Keyboard, touch and long-content polish. Native tool colors and visualizations are retained. */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+button:disabled{cursor:not-allowed;opacity:.5}
+button,input,select,textarea{font:inherit}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select{min-height:44px}
+textarea{line-height:1.5}
+@media(max-width:680px){pre{max-width:100%;overflow-x:auto}input,select,textarea{max-width:100%}button{min-height:44px}h1{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{button,input[type=file],.toast{display:none!important}thead{display:table-header-group}}

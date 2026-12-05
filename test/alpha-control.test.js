@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {setAlphaOption} from '../web/controls.js';
+function select(){const s={options:[.1,.05,.01].map(n=>({value:String(n)})),ownerDocument:{createElement:()=>({})},append(o){this.options.push(o)}};Object.defineProperty(s,'value',{get(){return this.selected||''},set(v){this.selected=this.options.some(o=>o.value===v)?v:''}});return s;}
+test('an imported custom alpha survives the selector roundtrip',()=>{const s=select();setAlphaOption(s,.025);assert.equal(s.value,'0.025');assert.ok(s.options.some(o=>o.textContent==='2.5% (from file)'));setAlphaOption(s,.05);assert.equal(s.value,'0.05');setAlphaOption(s,.025);assert.equal(s.options.filter(o=>o.value==='0.025').length,1)});
+test('invalid levels cannot become options',()=>{const s=select();for(const v of [0,1,NaN,'bad'])assert.throws(()=>setAlphaOption(s,v));assert.equal(s.options.length,3)});

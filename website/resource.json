@@ -1,0 +1,18 @@
+{
+  "id": "ab-sanity",
+  "title": "A/B Sanity",
+  "category": "metrics-experimentation",
+  "summary": "Check the result before you call it a win.",
+  "useCase": "Review A/B experiment counts and the original plan for allocation mismatch, repeated looks, metric fishing, power, duration and other validity checks.",
+  "output": "A ship, do-not-ship or inconclusive verdict, eight explicit review checks, corrected metrics, effect visualizations and downloadable HTML/JSON/share cards.",
+  "platform": "Browser + Node CLI",
+  "type": "tool",
+  "rank": -58,
+  "helpers": [],
+  "image": "assets/tools/ab-sanity-900.webp",
+  "imageAlt": "Conceptual editorial cover for A/B Sanity.",
+  "repository": "https://github.com/yashkkapilesh/ab-sanity",
+  "download": "downloads/tools/ab-sanity-source.zip",
+  "page": "resources/ab-sanity.html",
+  "launch": "tools/github/ab-sanity/web/"
+}
